@@ -5,6 +5,7 @@ Kanal kimligine uygun, daha once kullanilmamis bir video fikri uretir.
 """
 import json
 import random
+import re
 from datetime import datetime
 from typing import Any, Dict, List
 
@@ -24,6 +25,19 @@ DOGRULUK KURALLARI (en onemlisi):
 - Uydurma olay, uydurma isim, uydurma istatistik KESINLIKLE YASAK.
 - "Ilk", "en", "tek" gibi iddialarda cok dikkatli ol; tartismali olabilirler.
 - Komplo teorisi, kanitlanmamis iddia, "gizlenen gercek" turu icerik URETME.
+
+"ILK" KALIBI YASAK:
+- Konuyu "Tarihteki ilk ...", "Ilk resmi ...", "Ilk ... nasil ortaya cikti"
+  kalibina KURMA. Bu kalip cok tekrarlandi ve "ilk" iddialari genelde tartismali.
+- Bir nesnenin kokenini anlatabilirsin ama odak "ilk kim yapti" degil,
+  "insanlar o zaman bunu nasil yasiyordu" olsun.
+    KOTU: "Tarihteki Ilk Resmi Trafik Isigi"
+    IYI : "Viktorya Londra'sinda at arabasi trafigi nasil yonetilirdi"
+
+EFSANE VE RIVAYETLER:
+- Cok yaygin anlatilan ama dogrulugu tartismali ya da efsane oldugu bilinen
+  hikayeler (or. patates cipsinin dogusu hikayesi) konu OLABILIR.
+- Boyle bir konu secersen "efsane_mi": true yaz. Efsaneyi gercekmis gibi sunma.
 
 KACINILACAK KONULAR:
 - Guncel siyaset ve son 50 yilin siyasi tartismalari
@@ -48,12 +62,16 @@ Cevabini SADECE su JSON formatinda ver, baska hicbir sey yazma:
   "mesaj": "Izleyicinin ogrenecegi ana bilgi, tek cumle",
   "neden_ilgi_ceker": "Neden merak uyandirir, tek cumle",
   "guven_seviyesi": "yuksek / orta -- bu bilginin ne kadar yaygin kabul gordugu",
+  "efsane_mi": false,
   "anahtar_kelimeler": ["5", "adet", "turkce", "anahtar", "kelime"]
 }}"""
 
 ISTEK = """Video tipi: {tip_ad} ({en_boy}, yaklasik {sure} saniye)
 Bu tip icin uygun konu turleri: {konu_tipleri}
 Bu videoda su tur one cikacak: {secilen_tur}
+Onerilen donem/bolge: {donem_onerisi}
+(Konuya hic uymuyorsa baska bir donem secebilirsin; ama asagidaki son
+konularda cok gecen donem ve kaliplari tekrarlama.)
 
 Daha once kullanilmis konular (bunlara benzeme):
 {gecmis}
@@ -97,6 +115,17 @@ def _gecmis_metni(adet: int = 30) -> str:
     return "\n".join(f"- {k['konu']}" for k in gecmis)
 
 
+# ------------------------------------------------------------------ "ilk" kontrolu
+_TR_KUCUK = str.maketrans("İIÇĞÖŞÜ", "iıçğöşü")
+
+
+def _ilk_kalibi_mi(konu: str) -> bool:
+    """Konu "Tarihteki ilk ..." gibi bir "ilk" iddiasi uzerine mi kurulu?"""
+    # Model bazen Turkce "I" ile, bazen ASCII "I" ile yaziyor; ikisini de dene
+    adaylar = (konu.translate(_TR_KUCUK).lower(), konu.replace("İ", "i").lower())
+    return any(re.search(r"\b(ilk|first)\b", a) for a in adaylar)
+
+
 # ------------------------------------------------------------------ ana fonksiyon
 def fikir_uret(video_tipi: str) -> Dict[str, Any]:
     """video_tipi: 'shorts' veya 'uzun'"""
@@ -117,10 +146,29 @@ def fikir_uret(video_tipi: str) -> Dict[str, Any]:
         sure=profil["hedef_saniye"],
         konu_tipleri=", ".join(profil["konu_tipleri"]),
         secilen_tur=secilen_tur,
+        donem_onerisi=random.choice(config.DONEMLER),
         gecmis=_gecmis_metni(),
     )
 
     fikir = ai.sor(sistem, istek, sicaklik=1.0, mock_cevap=MOCK_FIKIR)
+
+    # "Ilk" kalibina dusmusse bir kez daha iste; yine olursa engelleme.
+    if not config.MOCK and _ilk_kalibi_mi(str(fikir.get("konu", ""))):
+        logger.uyari(f"Konu 'ilk' kalibinda geldi: {fikir.get('konu')}. Yenisi isteniyor...")
+        try:
+            yeni = ai.sor(
+                sistem,
+                istek + "\n\nONEMLI: Konu 'ilk' kelimesi veya 'ilk ...' kalibi "
+                        "ICERMESIN. Tamamen farkli bir fikir uret.",
+                sicaklik=1.0, mock_cevap=MOCK_FIKIR,
+            )
+            tam = all(yeni.get(a) for a in ("konu", "ozet", "mesaj", "anahtar_kelimeler"))
+            if tam and not _ilk_kalibi_mi(str(yeni["konu"])):
+                fikir = yeni
+            else:
+                logger.uyari("Yeni konu da 'ilk' kalibinda; ilk fikirle devam ediliyor.")
+        except Exception as e:                      # noqa: BLE001
+            logger.uyari(f"Yeni fikir alinamadi ({e}); ilk fikirle devam ediliyor.")
 
     # Zorunlu alan kontrolu
     for alan in ("konu", "ozet", "mesaj", "anahtar_kelimeler"):

@@ -62,6 +62,28 @@ KANAL_TANIMI = (
     "dedirtmeyi hedefler."
 )
 
+# DONEM / BOLGE ROTASYONU
+# Her fikirde bunlardan biri rastgele onerilir; boylece konular hep ayni
+# donem ve cografyaya (or. Ortacag Avrupasi) yigilmaz.
+DONEMLER = [
+    "Antik Misir",
+    "Antik Yunan",
+    "Antik Roma",
+    "Mezopotamya ve Anadolu'nun ilk uygarliklari",
+    "Ortacag Avrupasi",
+    "Osmanli Imparatorlugu",
+    "Selcuklular ve Orta Asya Turkleri",
+    "Islam dunyasinin altin cagi",
+    "Antik ve ortacag Cin",
+    "Feodal Japonya",
+    "Vikingler ve Iskandinavya",
+    "Aztek, Maya ve Inka uygarliklari",
+    "Ronesans donemi",
+    "18. yuzyil",
+    "19. yuzyil ve Sanayi Devrimi",
+    "20. yuzyilin ilk yarisi",
+]
+
 # Gorsellerin ortak stili (Ingilizce -- gorsel modeli Ingilizce daha iyi anliyor)
 GORSEL_STIL = (
     "detailed digital painting, historical illustration, cinematic lighting, "
@@ -88,7 +110,8 @@ VIDEO_TIPLERI = {
             "az bilinen kisa olay",
             "bugun kullandigimiz bir seyin kokeni",
             "eski bir meslek veya adet",
-            "tarihte bir ilk",
+            # "tarihte bir ilk" cikarildi: konular hep "Tarihteki Ilk Resmi ..."
+            # kalibina dusuyordu ve "ilk" iddialari en cok hata cikan yerdi.
         ],
         # NOT: "sayma oyunu" bilerek cikarildi. Gorsel ureticiler nesne sayisini
         # dogru cizemiyor (5 meyve isteyip 12 meyve cizebiliyor) ve bu cocuga
