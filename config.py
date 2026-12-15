@@ -140,6 +140,27 @@ VIDEO_TIPLERI = {
     },
 }
 
+# ---------------------------------------------------------------- SERI / YEREL
+# Her calistirmanin 1. videosu bu serinin bir bolumu olur (yerel konu).
+# Baslik sonuna " | Eskiden Nasıldı? #12" gibi bolum numarasi eklenir.
+SERI_ADI = "Eskiden Nasıldı?"
+SERI_ETIKETI = "#EskidenNasıldı"
+YEREL_GOREV = (
+    "Konu Anadolu, Osmanli veya eski Turkiye'de gunluk hayattan TEK bir seyin "
+    "nasil oldugu olsun. Ornekler: hamam gunleri, mahalle bekcileri, sokak "
+    "saticilari, eski dugunler, kis hazirligi, kahvehaneler, ulasim. "
+    "Onerilen donem bu video icin asagidaki yerel donemlerden secildi. "
+    "Siyasi, dini veya etnik tartisma konularina girme."
+)
+# Yerel video icin donem onerileri (DONEMLER yerine kullanilir)
+YEREL_DONEMLER = [
+    "Osmanli Imparatorlugu (klasik donem)",
+    "19. yuzyil Osmanli",
+    "Selcuklular ve Anadolu",
+    "Anadolu'nun antik uygarliklari (Hititler, Frigler, Lidyalilar)",
+    "Erken Cumhuriyet donemi (1920'ler - 1950'ler)",
+]
+
 # Gunluk uretim plani: kac tane hangi tipte
 GUNLUK_PLAN = {"shorts": 3, "uzun": 0}
 

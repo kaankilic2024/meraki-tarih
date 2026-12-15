@@ -10,7 +10,7 @@ from datetime import datetime
 from typing import Any, Dict, List
 
 import config
-from utils import ai, logger
+from utils import ai, icerik_plani, logger
 
 SISTEM = """Sen bir YouTube tarih kanalinin icerik yoneticisisin.
 
@@ -73,6 +73,7 @@ Onerilen donem/bolge: {donem_onerisi}
 (Konuya hic uymuyorsa baska bir donem secebilirsin; ama asagidaki son
 konularda cok gecen donem ve kaliplari tekrarlama.)
 
+{ek}
 Daha once kullanilmis konular (bunlara benzeme):
 {gecmis}
 
@@ -135,6 +136,13 @@ def fikir_uret(video_tipi: str) -> Dict[str, Any]:
     profil = config.VIDEO_TIPLERI[video_tipi]
     secilen_tur = random.choice(profil["konu_tipleri"])
 
+    # Bu videonun gorevi (yerel+seri / takvim / serbest) ve kanal performansi
+    gorev = icerik_plani.siradaki_gorev()
+    ek_bolumler = [icerik_plani.performans_metni(), icerik_plani.gorev_metni(gorev)]
+    ek = "\n\n".join(b for b in ek_bolumler if b)
+    ek = f"{ek}\n" if ek else ""
+    logger.bilgi(f"Bu videonun gorevi: {gorev}")
+
     logger.bilgi(f"Fikir araniyor... (tip: {profil['ad']}, tur: {secilen_tur})")
 
     sistem = SISTEM.format(
@@ -146,7 +154,10 @@ def fikir_uret(video_tipi: str) -> Dict[str, Any]:
         sure=profil["hedef_saniye"],
         konu_tipleri=", ".join(profil["konu_tipleri"]),
         secilen_tur=secilen_tur,
-        donem_onerisi=random.choice(config.DONEMLER),
+        donem_onerisi=random.choice(
+            config.YEREL_DONEMLER if gorev == "yerel" else config.DONEMLER
+        ),
+        ek=ek,
         gecmis=_gecmis_metni(),
     )
 
@@ -179,7 +190,15 @@ def fikir_uret(video_tipi: str) -> Dict[str, Any]:
     fikir["konu_turu"] = secilen_tur
     fikir["tarih"] = datetime.now().isoformat(timespec="seconds")
 
-    _gecmis_yaz({"konu": fikir["konu"], "tarih": fikir["tarih"], "tip": video_tipi})
+    fikir["gorev"] = gorev
+    kayit = {"konu": fikir["konu"], "tarih": fikir["tarih"], "tip": video_tipi}
+    if gorev == "yerel":
+        fikir["seri"] = config.SERI_ADI
+        fikir["seri_no"] = icerik_plani.sonraki_seri_no(_gecmis_oku())
+        kayit.update(seri=fikir["seri"], seri_no=fikir["seri_no"])
+        logger.bilgi(f"Seri bolumu: {fikir['seri']} #{fikir['seri_no']}")
+
+    _gecmis_yaz(kayit)
 
     logger.ok(f"Fikir hazir: {fikir['konu']}")
     return fikir
