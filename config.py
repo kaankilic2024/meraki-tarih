@@ -374,8 +374,8 @@ ALTYAZI_YUKLE = True
 ACIKLAMA_SONU = ""
 
 # ---------------------------------------------------------------- INSTAGRAM (Buffer)
-# Test basarili olunca True yapilir; False iken gunluk akis Instagram'a dokunmaz.
-INSTAGRAM_ACIK = False
+# Test 22.12.2026 basarili. False yapilirsa gunluk akis Instagram'a dokunmaz.
+INSTAGRAM_ACIK = True
 BUFFER_API_KEY = os.getenv("BUFFER_API_KEY", "").strip()
 # Bot sadece bu hesaba yukler. BOS BIRAKMA: Ama Neden hesabina gidebilir.
 INSTAGRAM_HESABI = "meraklitarih00"
