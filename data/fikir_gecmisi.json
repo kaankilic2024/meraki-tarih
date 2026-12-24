@@ -1,20 +1,5 @@
 [
   {
-    "konu": "Noktalı Virgülün İcadı ve İlk Kullanım Amacı",
-    "tarih": "2026-09-28T16:13:41",
-    "tip": "shorts"
-  },
-  {
-    "konu": "Antik Mısır'da Grev Yapan İlk İşçiler",
-    "tarih": "2026-09-30T14:24:15",
-    "tip": "shorts"
-  },
-  {
-    "konu": "1908 New York - Paris Otomobil Yarışı",
-    "tarih": "2026-09-30T14:26:49",
-    "tip": "shorts"
-  },
-  {
     "konu": "Şemsiyenin Kadın Modasından Yağmur Koruyucusuna Dönüşümü",
     "tarih": "2026-09-30T14:27:17",
     "tip": "shorts"
@@ -1007,6 +992,23 @@
   {
     "konu": "Mil Taşlarının Günümüz Navigasyon Sistemlerine Dönüşümü",
     "tarih": "2026-12-22T08:39:27",
+    "tip": "shorts"
+  },
+  {
+    "konu": "Cumhuriyet’in İlk Yıllarında Nüfus Cüzdanlarına Fotoğraf Ekleme Adeti",
+    "tarih": "2026-12-24T08:19:34",
+    "tip": "shorts",
+    "seri": "Eskiden Nasıldı?",
+    "seri_no": 6
+  },
+  {
+    "konu": "Hititlerde Kış Aylarında Gece Kapı Çalma Adeti",
+    "tarih": "2026-12-24T08:32:45",
+    "tip": "shorts"
+  },
+  {
+    "konu": "Samurayların Evlerinde Yürürken Ses Çıkaran Bülbül Zeminler",
+    "tarih": "2026-12-24T08:41:58",
     "tip": "shorts"
   }
 ]
