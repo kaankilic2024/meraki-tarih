@@ -1,20 +1,5 @@
 [
   {
-    "konu": "Tarihteki İlk Resmi Hava Durumu Tahmini ve Gazete Yayını",
-    "tarih": "2026-10-09T15:06:31",
-    "tip": "shorts"
-  },
-  {
-    "konu": "Tarihte Gemilerde Fare Avlayan Kadrolu Kediler",
-    "tarih": "2026-10-10T14:04:55",
-    "tip": "shorts"
-  },
-  {
-    "konu": "Tarihteki İlk Resmi Pasaport ve İçeriği",
-    "tarih": "2026-10-10T14:06:42",
-    "tip": "shorts"
-  },
-  {
     "konu": "Çatalın Mutfaklara Girişi ve İncil'e Aykırı Bulunması",
     "tarih": "2026-10-10T14:08:51",
     "tip": "shorts"
@@ -1021,6 +1006,23 @@
   {
     "konu": "Edo Dönemi Japonya'sında İnsan Dışkısının Gübre Olarak Satılması",
     "tarih": "2026-12-30T08:45:49",
+    "tip": "shorts"
+  },
+  {
+    "konu": "Selçuklu Kervansaraylarında Gece Kapıların Mühürlenme Usulü",
+    "tarih": "2026-12-31T08:17:47",
+    "tip": "shorts",
+    "seri": "Eskiden Nasıldı?",
+    "seri_no": 13
+  },
+  {
+    "konu": "Urartuların Kışın Çömlek İçinde Şarap Saklama Tekniği",
+    "tarih": "2026-12-31T08:31:13",
+    "tip": "shorts"
+  },
+  {
+    "konu": "Feodal Japonya'da Samurayların Saçlarını Ortadan Kazıma Sebebi",
+    "tarih": "2026-12-31T08:41:12",
     "tip": "shorts"
   }
 ]
